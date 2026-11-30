@@ -41,21 +41,6 @@ services:
       - '9999:9999'
     restart: unless-stopped
 
-  selenium-chrome:
-    image: selenium/standalone-chrome:4.21.0-20240522
-    container_name: diploma-selenium-chrome
-    shm_size: 2gb
-    ports:
-      - '4444:4444'
-    environment:
-      SE_NODE_MAX_SESSIONS: '1'
-      SE_START_VNC: 'false'
-    healthcheck:
-      test: ['CMD-SHELL', 'curl -fsS http://localhost:4444/status | grep -q "\"ready\": true"']
-      interval: 5s
-      timeout: 5s
-      retries: 30
-
 volumes:
   mysql-data:
   postgres-data:

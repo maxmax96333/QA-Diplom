@@ -1,44 +1,48 @@
 package ru.netology.diploma.db;
 
+import org.apache.commons.dbutils.QueryRunner;
+import org.apache.commons.dbutils.handlers.ColumnListHandler;
+import org.apache.commons.dbutils.handlers.MapListHandler;
+
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.DatabaseMetaData;
+import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
-public class DbHelper {
-    private final String url;
-    private final String user;
-    private final String password;
+public final class DbHelper {
+    private static final String PAYMENT_TABLE = "payment_entity";
+    private static final String CREDIT_TABLE = "credit_request_entity";
+    private static final QueryRunner QUERY_RUNNER = new QueryRunner();
 
-    public DbHelper() {
-        this.url = System.getProperty("db.url", "jdbc:mysql://localhost:13306/app");
-        this.user = System.getProperty("db.user", "app");
-        this.password = System.getProperty("db.password", "pass");
+    private DbHelper() {
     }
 
-    public Set<String> paymentIds() throws SQLException {
-        return idsFrom("payment_entity");
+    public static Set<String> paymentIds() throws SQLException {
+        return idsFrom(PAYMENT_TABLE);
     }
 
-    public Set<String> creditIds() throws SQLException {
-        return idsFrom("credit_request_entity");
+    public static Set<String> creditIds() throws SQLException {
+        return idsFrom(CREDIT_TABLE);
     }
 
-    public boolean hasCardDataColumns(String table) throws SQLException {
+    public static boolean hasCardDataColumns(String table) throws SQLException {
+        if (!PAYMENT_TABLE.equals(table) && !CREDIT_TABLE.equals(table)) {
+            throw new IllegalArgumentException("Unsupported table: " + table);
+        }
+
         try (Connection connection = connect()) {
             DatabaseMetaData metadata = connection.getMetaData();
             try (ResultSet columns = metadata.getColumns(connection.getCatalog(), null, table, "%")) {
                 while (columns.next()) {
-                    String name = columns.getString("COLUMN_NAME").toLowerCase();
-                    if (name.contains("card") || name.contains("cvc") || name.contains("cvv")) {
+                    String columnName = columns.getString("COLUMN_NAME").toLowerCase();
+                    if (columnName.contains("card") || columnName.contains("cvc") || columnName.contains("cvv")) {
                         return true;
                     }
                 }
@@ -47,7 +51,7 @@ public class DbHelper {
         return false;
     }
 
-    public PaymentRecord waitForNewPayment(Set<String> knownIds) throws SQLException, InterruptedException {
+    public static PaymentRecord waitForNewPayment(Set<String> knownIds) throws SQLException, InterruptedException {
         Instant deadline = Instant.now().plus(Duration.ofSeconds(12));
         while (Instant.now().isBefore(deadline)) {
             PaymentRecord record = findNewPayment(knownIds);
@@ -59,7 +63,7 @@ public class DbHelper {
         return null;
     }
 
-    public CreditRecord waitForNewCredit(Set<String> knownIds) throws SQLException, InterruptedException {
+    public static CreditRecord waitForNewCredit(Set<String> knownIds) throws SQLException, InterruptedException {
         Instant deadline = Instant.now().plus(Duration.ofSeconds(12));
         while (Instant.now().isBefore(deadline)) {
             CreditRecord record = findNewCredit(knownIds);
@@ -71,78 +75,51 @@ public class DbHelper {
         return null;
     }
 
-    private Set<String> idsFrom(String table) throws SQLException {
+    private static Set<String> idsFrom(String table) throws SQLException {
+        List<Object> values;
+        try (Connection connection = connect()) {
+            values = QUERY_RUNNER.query(connection, "SELECT id FROM " + table, new ColumnListHandler<>("id"));
+        }
         Set<String> ids = new HashSet<>();
-        try (Connection connection = connect();
-             Statement statement = connection.createStatement();
-             ResultSet resultSet = statement.executeQuery("SELECT id FROM " + table)) {
-            while (resultSet.next()) {
-                ids.add(resultSet.getString("id"));
-            }
+        for (Object value : values) {
+            ids.add(String.valueOf(value));
         }
         return ids;
     }
 
-    private PaymentRecord findNewPayment(Set<String> knownIds) throws SQLException {
-        String query = "SELECT p.id, p.status, p.amount FROM payment_entity p ORDER BY p.created DESC";
-        try (Connection connection = connect();
-             Statement statement = connection.createStatement();
-             ResultSet resultSet = statement.executeQuery(query)) {
-            while (resultSet.next()) {
-                String id = resultSet.getString("id");
+    private static PaymentRecord findNewPayment(Set<String> knownIds) throws SQLException {
+        String sql = "SELECT id, status, amount FROM payment_entity ORDER BY created DESC";
+        try (Connection connection = connect()) {
+            List<Map<String, Object>> rows = QUERY_RUNNER.query(connection, sql, new MapListHandler());
+            for (Map<String, Object> row : rows) {
+                String id = String.valueOf(row.get("id"));
                 if (!knownIds.contains(id)) {
-                    return new PaymentRecord(id, resultSet.getString("status"), resultSet.getInt("amount"));
+                    Number amount = (Number) row.get("amount");
+                    return new PaymentRecord(id, String.valueOf(row.get("status")), amount.intValue());
                 }
             }
         }
         return null;
     }
 
-    private CreditRecord findNewCredit(Set<String> knownIds) throws SQLException {
-        String query = "SELECT c.id, c.status FROM credit_request_entity c ORDER BY c.created DESC";
-        try (Connection connection = connect();
-             Statement statement = connection.createStatement();
-             ResultSet resultSet = statement.executeQuery(query)) {
-            while (resultSet.next()) {
-                String id = resultSet.getString("id");
+    private static CreditRecord findNewCredit(Set<String> knownIds) throws SQLException {
+        String sql = "SELECT id, status FROM credit_request_entity ORDER BY created DESC";
+        try (Connection connection = connect()) {
+            List<Map<String, Object>> rows = QUERY_RUNNER.query(connection, sql, new MapListHandler());
+            for (Map<String, Object> row : rows) {
+                String id = String.valueOf(row.get("id"));
                 if (!knownIds.contains(id)) {
-                    return new CreditRecord(id, resultSet.getString("status"));
+                    return new CreditRecord(id, String.valueOf(row.get("status")));
                 }
             }
         }
         return null;
     }
 
-    private Connection connect() throws SQLException {
+    private static Connection connect() throws SQLException {
+        String url = System.getProperty("db.url", "jdbc:mysql://localhost:13306/app");
+        String user = System.getProperty("db.user", "app");
+        String password = System.getProperty("db.password", "pass");
         return DriverManager.getConnection(url, user, password);
-    }
-
-    public static class PaymentRecord {
-        private final String id;
-        private final String status;
-        private final int amount;
-
-        public PaymentRecord(String id, String status, int amount) {
-            this.id = id;
-            this.status = status;
-            this.amount = amount;
-        }
-
-        public String getId() { return id; }
-        public String getStatus() { return status; }
-        public int getAmount() { return amount; }
-    }
-
-    public static class CreditRecord {
-        private final String id;
-        private final String status;
-
-        public CreditRecord(String id, String status) {
-            this.id = id;
-            this.status = status;
-        }
-
-        public String getId() { return id; }
-        public String getStatus() { return status; }
     }
 }

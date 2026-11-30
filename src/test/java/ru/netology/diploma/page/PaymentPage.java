@@ -1,25 +1,18 @@
 package ru.netology.diploma.page;
 
+import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
-import io.qameta.allure.Allure;
-import com.codeborne.selenide.WebDriverRunner;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
 import ru.netology.diploma.data.CardData;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
 public class PaymentPage {
+    private final SelenideElement notification = $(".notification_visible");
+
     @Step("Заполнить данные банковской карты")
     public PaymentPage fillCard(CardData card) {
         $("input[placeholder='0000 0000 0000 0000']").setValue(card.getNumber());
@@ -32,25 +25,16 @@ public class PaymentPage {
 
     @Step("Отправить данные карты")
     public void submit() {
-        $(byText("Продолжить")).click();
+        $(byText("Продолжить")).shouldBe(visible).click();
     }
 
     @Step("Проверить сообщение с результатом операции")
-    public String captureResult(String screenshotName) throws IOException {
-        String actualNotification = $(".notification_visible").shouldBe(visible).getText();
-        byte[] screenshot = ((TakesScreenshot) WebDriverRunner.getWebDriver()).getScreenshotAs(OutputType.BYTES);
-
-        Path screenshotPath = Paths.get("build", "verification-screenshots", screenshotName + ".png");
-        Files.createDirectories(screenshotPath.getParent());
-        Files.write(screenshotPath, screenshot);
-        Allure.addAttachment("Сообщение приложения", "image/png",
-                new ByteArrayInputStream(screenshot), ".png");
-        return actualNotification;
+    public void shouldShowResult(String expectedMessage) {
+        notification.shouldBe(visible).shouldHave(text(expectedMessage));
     }
 
-    @Step("Сверить сообщение с ожидаемым результатом операции")
-    public void shouldShowResult(String actualNotification, String expectedMessage) {
-        org.junit.jupiter.api.Assertions.assertTrue(actualNotification.contains(expectedMessage),
-                "Ожидалось сообщение '" + expectedMessage + "', фактически показано: '" + actualNotification + "'");
+    @Step("Проверить сообщение о некорректных данных формы")
+    public void shouldShowValidationMessage(String expectedMessage) {
+        $("body").shouldHave(text(expectedMessage));
     }
 }
