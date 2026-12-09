@@ -24,15 +24,23 @@ public final class DbHelper {
     private DbHelper() {
     }
 
-    public static Set<String> paymentIds() throws SQLException {
-        return idsFrom(PAYMENT_TABLE);
+    public static Set<String> paymentIds() {
+        try {
+            return idsFrom(PAYMENT_TABLE);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Не удалось получить идентификаторы платежей", e);
+        }
     }
 
-    public static Set<String> creditIds() throws SQLException {
-        return idsFrom(CREDIT_TABLE);
+    public static Set<String> creditIds() {
+        try {
+            return idsFrom(CREDIT_TABLE);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Не удалось получить идентификаторы кредитных заявок", e);
+        }
     }
 
-    public static boolean hasCardDataColumns(String table) throws SQLException {
+    public static boolean hasCardDataColumns(String table) {
         if (!PAYMENT_TABLE.equals(table) && !CREDIT_TABLE.equals(table)) {
             throw new IllegalArgumentException("Unsupported table: " + table);
         }
@@ -47,30 +55,46 @@ public final class DbHelper {
                     }
                 }
             }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Не удалось проверить структуру таблицы " + table, e);
         }
         return false;
     }
 
-    public static PaymentRecord waitForNewPayment(Set<String> knownIds) throws SQLException, InterruptedException {
+    public static PaymentRecord waitForNewPayment(Set<String> knownIds) {
         Instant deadline = Instant.now().plus(Duration.ofSeconds(12));
-        while (Instant.now().isBefore(deadline)) {
-            PaymentRecord record = findNewPayment(knownIds);
-            if (record != null) {
-                return record;
+        try {
+            while (Instant.now().isBefore(deadline)) {
+                PaymentRecord record = findNewPayment(knownIds);
+                if (record != null) {
+                    return record;
+                }
+                Thread.sleep(300);
             }
-            Thread.sleep(300);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Не удалось найти новый платеж", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Ожидание нового платежа прервано", e);
         }
         return null;
     }
 
-    public static CreditRecord waitForNewCredit(Set<String> knownIds) throws SQLException, InterruptedException {
+    public static CreditRecord waitForNewCredit(Set<String> knownIds) {
         Instant deadline = Instant.now().plus(Duration.ofSeconds(12));
-        while (Instant.now().isBefore(deadline)) {
-            CreditRecord record = findNewCredit(knownIds);
-            if (record != null) {
-                return record;
+        try {
+            while (Instant.now().isBefore(deadline)) {
+                CreditRecord record = findNewCredit(knownIds);
+                if (record != null) {
+                    return record;
+                }
+                Thread.sleep(300);
             }
-            Thread.sleep(300);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Не удалось найти новую кредитную заявку", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Ожидание новой кредитной заявки прервано", e);
         }
         return null;
     }

@@ -6,10 +6,7 @@ import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
-import ru.netology.diploma.data.CardData;
+import org.junit.jupiter.api.Test;
 import ru.netology.diploma.data.DataHelper;
 import ru.netology.diploma.db.CreditRecord;
 import ru.netology.diploma.db.DbHelper;
@@ -17,9 +14,7 @@ import ru.netology.diploma.db.PaymentRecord;
 import ru.netology.diploma.page.PaymentPage;
 import ru.netology.diploma.page.TourPage;
 
-import java.sql.SQLException;
 import java.util.Set;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -27,6 +22,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class PaymentValidationTest {
     private TourPage tourPage;
+    private Set<String> paymentIdsBefore;
+    private Set<String> creditIdsBefore;
 
     @BeforeAll
     static void configureAllure() {
@@ -38,7 +35,8 @@ public class PaymentValidationTest {
     @BeforeEach
     void setUp() {
         tourPage = new TourPage();
-        tourPage.open();
+        paymentIdsBefore = DbHelper.paymentIds();
+        creditIdsBefore = DbHelper.creditIds();
     }
 
     @AfterEach
@@ -46,121 +44,387 @@ public class PaymentValidationTest {
         Selenide.closeWebDriver();
     }
 
-    @ParameterizedTest(name = "Дебетовая форма: {0}")
-    @MethodSource("validationCases")
-    void debitPaymentFormHandlesEachInputCaseSeparately(ValidationCase testCase)
-            throws SQLException, InterruptedException {
-        verifyCase(testCase, "Купить", false);
+    @Test
+    void debitRejectsUnknownCard() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.unknownCard()).submit();
+        paymentPage.shouldShowResult("Ошибка");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "Отклоненная карта не должна создавать запись в payment_entity");
     }
 
-    @ParameterizedTest(name = "Кредитная форма: {0}")
-    @MethodSource("validationCases")
-    void creditPaymentFormHandlesEachInputCaseSeparately(ValidationCase testCase)
-            throws SQLException, InterruptedException {
-        verifyCase(testCase, "Купить в кредит", true);
+    @Test
+    void debitRejectsShortCardNumber() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.shortNumberCard()).submit();
+        paymentPage.shouldShowValidationMessage("Номер карты", "Неверный формат");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
     }
 
-    private void verifyCase(ValidationCase testCase, String purchaseMethod, boolean credit)
-            throws SQLException, InterruptedException {
-        Set<String> existingIds = credit ? DbHelper.creditIds() : DbHelper.paymentIds();
-        PaymentPage paymentPage = tourPage.choosePaymentMethod(purchaseMethod);
-        paymentPage.fillCard(testCase.card).submit();
-
-        if (testCase.expectedResult == ExpectedResult.FORM_VALIDATION_ERROR) {
-            paymentPage.shouldShowValidationMessage(testCase.expectedMessage);
-            Set<String> currentIds = credit ? DbHelper.creditIds() : DbHelper.paymentIds();
-            assertEquals(existingIds, currentIds,
-                    "При некорректных данных запись в базе не должна создаваться");
-            return;
-        }
-
-        if (testCase.expectedResult == ExpectedResult.BANK_ERROR) {
-            paymentPage.shouldShowResult(testCase.expectedMessage);
-            Set<String> currentIds = credit ? DbHelper.creditIds() : DbHelper.paymentIds();
-            assertEquals(existingIds, currentIds,
-                    "При ответе симулятора с ошибкой запись операции создаваться не должна");
-            return;
-        }
-
-        paymentPage.shouldShowResult(testCase.expectedMessage);
-        if (credit) {
-            CreditRecord record = DbHelper.waitForNewCredit(existingIds);
-            assertNotNull(record, "Одобренная кредитная заявка не появилась в базе");
-            assertEquals("APPROVED", record.getStatus());
-            assertFalse(DbHelper.hasCardDataColumns("credit_request_entity"));
-        } else {
-            PaymentRecord record = DbHelper.waitForNewPayment(existingIds);
-            assertNotNull(record, "Одобренный платёж не появился в базе");
-            assertEquals("APPROVED", record.getStatus());
-            assertEquals(4_500_000, record.getAmount());
-            assertFalse(DbHelper.hasCardDataColumns("payment_entity"));
-        }
+    @Test
+    void debitRejectsLettersInMonth() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.lettersInMonthCard()).submit();
+        paymentPage.shouldShowValidationMessage("Месяц", "Неверный формат");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
     }
 
-    private static Stream<Arguments> validationCases() {
-        CardData valid = DataHelper.approvedCard();
-        CardData previousDate = DataHelper.cardWithExpirationOffset(valid, -1);
-        CardData dateBeyondSixYears = DataHelper.cardWithExpirationOffset(valid, 84);
-
-        return Stream.of(
-                Arguments.of(new ValidationCase("неизвестная карта", card("4111 1111 1111 1111", valid), ExpectedResult.BANK_ERROR, "Ошибка")),
-                invalid("номер карты короче 16 цифр", card("4444 4444 4444 441", valid), "Неверный формат"),
-                invalid("буквы в месяце", card(valid.getNumber(), "AA", valid.getYear(), valid.getHolder(), valid.getCvc()), "Неверный формат"),
-                invalid("месяц 13", card(valid.getNumber(), "13", valid.getYear(), valid.getHolder(), valid.getCvc()), "Неверно указан срок действия карты"),
-                invalid("срок действия истёк", previousDate, "Истёк срок действия карты"),
-                invalid("буквы в годе", card(valid.getNumber(), valid.getMonth(), "AA", valid.getHolder(), valid.getCvc()), "Неверный формат"),
-                invalid("срок действия более чем через шесть лет", dateBeyondSixYears, "Неверно указан срок действия карты"),
-                invalid("имя владельца кириллицей", card(valid.getNumber(), valid.getMonth(), valid.getYear(), "ИВАН ИВАНОВ", valid.getCvc()), "Неверный формат"),
-                invalid("цифры в имени владельца", card(valid.getNumber(), valid.getMonth(), valid.getYear(), "IVAN 123", valid.getCvc()), "Неверный формат"),
-                invalid("короткое имя владельца", card(valid.getNumber(), valid.getMonth(), valid.getYear(), "A", valid.getCvc()), "Неверный формат"),
-                invalid("буквы в коде безопасности", card(valid.getNumber(), valid.getMonth(), valid.getYear(), valid.getHolder(), "ABC"), "Неверный формат"),
-                invalid("короткий код безопасности", card(valid.getNumber(), valid.getMonth(), valid.getYear(), valid.getHolder(), "12"), "Неверный формат"),
-                invalid("пустой номер карты", card("", valid), "Поле обязательно для заполнения"),
-                invalid("пустой месяц", card(valid.getNumber(), "", valid.getYear(), valid.getHolder(), valid.getCvc()), "Поле обязательно для заполнения"),
-                invalid("пустой год", card(valid.getNumber(), valid.getMonth(), "", valid.getHolder(), valid.getCvc()), "Поле обязательно для заполнения"),
-                invalid("пустое имя владельца", card(valid.getNumber(), valid.getMonth(), valid.getYear(), "", valid.getCvc()), "Поле обязательно для заполнения"),
-                invalid("пустой код безопасности", card(valid.getNumber(), valid.getMonth(), valid.getYear(), valid.getHolder(), ""), "Поле обязательно для заполнения"),
-                Arguments.of(new ValidationCase("номер карты из нулей", card("0000 0000 0000 0000", valid), ExpectedResult.BANK_ERROR, "Ошибка")),
-                invalid("месяц 00", card(valid.getNumber(), "00", valid.getYear(), valid.getHolder(), valid.getCvc()), "Неверно указан срок действия карты"),
-                invalid("год 00", card(valid.getNumber(), valid.getMonth(), "00", valid.getHolder(), valid.getCvc()), "Истёк срок действия карты"),
-                Arguments.of(new ValidationCase("код безопасности 000", card(valid.getNumber(), valid.getMonth(), valid.getYear(), valid.getHolder(), "000"), ExpectedResult.APPROVED, "Операция одобрена Банком."))
-        );
+    @Test
+    void debitRejectsMonthThirteen() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.invalidMonthCard()).submit();
+        paymentPage.shouldShowValidationMessage("Месяц", "Неверно указан срок действия карты");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
     }
 
-    private static CardData card(String number, CardData valid) {
-        return DataHelper.cardWith(number, valid.getMonth(), valid.getYear(), valid.getHolder(), valid.getCvc());
+    @Test
+    void debitRejectsExpiredCard() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.expiredCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Истёк срок действия карты");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
     }
 
-    private static CardData card(String number, String month, String year, String holder, String cvc) {
-        return DataHelper.cardWith(number, month, year, holder, cvc);
+    @Test
+    void debitRejectsLettersInYear() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.lettersInYearCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Неверный формат");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
     }
 
-    private static Arguments invalid(String name, CardData card, String expectedMessage) {
-        return Arguments.of(new ValidationCase(name, card, ExpectedResult.FORM_VALIDATION_ERROR, expectedMessage));
+    @Test
+    void debitRejectsFarFutureExpiration() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.farFutureCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Неверно указан срок действия карты");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
     }
 
-    private enum ExpectedResult {
-        FORM_VALIDATION_ERROR,
-        BANK_ERROR,
-        APPROVED
+    @Test
+    void debitRejectsCyrillicHolder() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.cyrillicHolderCard()).submit();
+        paymentPage.shouldShowValidationMessage("Владелец", "Неверный формат");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
     }
 
-    private static class ValidationCase {
-        private final String name;
-        private final CardData card;
-        private final ExpectedResult expectedResult;
-        private final String expectedMessage;
+    @Test
+    void debitRejectsNumericHolder() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.numericHolderCard()).submit();
+        paymentPage.shouldShowValidationMessage("Владелец", "Неверный формат");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
 
-        private ValidationCase(String name, CardData card, ExpectedResult expectedResult, String expectedMessage) {
-            this.name = name;
-            this.card = card;
-            this.expectedResult = expectedResult;
-            this.expectedMessage = expectedMessage;
-        }
+    @Test
+    void debitRejectsShortHolder() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.shortHolderCard()).submit();
+        paymentPage.shouldShowValidationMessage("Владелец", "Неверный формат");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
 
-        @Override
-        public String toString() {
-            return name;
-        }
+    @Test
+    void debitRejectsLettersInCvc() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.lettersInCvcCard()).submit();
+        paymentPage.shouldShowValidationMessage("CVC/CVV", "Неверный формат");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitRejectsShortCvc() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.shortCvcCard()).submit();
+        paymentPage.shouldShowValidationMessage("CVC/CVV", "Неверный формат");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitRequiresCardNumber() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.emptyNumberCard()).submit();
+        paymentPage.shouldShowValidationMessage("Номер карты", "Поле обязательно для заполнения");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitRequiresMonth() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.emptyMonthCard()).submit();
+        paymentPage.shouldShowValidationMessage("Месяц", "Поле обязательно для заполнения");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitRequiresYear() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.emptyYearCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Поле обязательно для заполнения");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitRequiresHolder() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.emptyHolderCard()).submit();
+        paymentPage.shouldShowValidationMessage("Владелец", "Поле обязательно для заполнения");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitRequiresCvc() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.emptyCvcCard()).submit();
+        paymentPage.shouldShowValidationMessage("CVC/CVV", "Поле обязательно для заполнения");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitRejectsAllZeroCardNumber() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.zeroNumberCard()).submit();
+        paymentPage.shouldShowResult("Ошибка");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "Отклоненная карта не должна создавать запись в payment_entity");
+    }
+
+    @Test
+    void debitRejectsMonthZero() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.zeroMonthCard()).submit();
+        paymentPage.shouldShowValidationMessage("Месяц", "Неверно указан срок действия карты");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitRejectsYearZero() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.zeroYearCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Истёк срок действия карты");
+        assertEquals(paymentIdsBefore, DbHelper.paymentIds(),
+                "При ошибке валидации запись в payment_entity не должна создаваться");
+    }
+
+    @Test
+    void debitAcceptsThreeZeroCvc() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить");
+        paymentPage.fillCard(DataHelper.zeroCvcCard()).submit();
+        paymentPage.shouldShowResult("Операция одобрена Банком.");
+        PaymentRecord payment = DbHelper.waitForNewPayment(paymentIdsBefore);
+        assertNotNull(payment, "Одобренный платёж не появился в базе");
+        assertEquals("APPROVED", payment.getStatus());
+        assertEquals(4_500_000, payment.getAmount());
+        assertFalse(DbHelper.hasCardDataColumns("payment_entity"));
+    }
+
+    @Test
+    void creditRejectsUnknownCard() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.unknownCard()).submit();
+        paymentPage.shouldShowResult("Ошибка");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "Отклоненная карта не должна создавать запись в credit_request_entity");
+    }
+
+    @Test
+    void creditRejectsShortCardNumber() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.shortNumberCard()).submit();
+        paymentPage.shouldShowValidationMessage("Номер карты", "Неверный формат");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsLettersInMonth() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.lettersInMonthCard()).submit();
+        paymentPage.shouldShowValidationMessage("Месяц", "Неверный формат");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsMonthThirteen() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.invalidMonthCard()).submit();
+        paymentPage.shouldShowValidationMessage("Месяц", "Неверно указан срок действия карты");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsExpiredCard() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.expiredCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Истёк срок действия карты");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsLettersInYear() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.lettersInYearCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Неверный формат");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsFarFutureExpiration() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.farFutureCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Неверно указан срок действия карты");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsCyrillicHolder() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.cyrillicHolderCard()).submit();
+        paymentPage.shouldShowValidationMessage("Владелец", "Неверный формат");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsNumericHolder() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.numericHolderCard()).submit();
+        paymentPage.shouldShowValidationMessage("Владелец", "Неверный формат");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsShortHolder() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.shortHolderCard()).submit();
+        paymentPage.shouldShowValidationMessage("Владелец", "Неверный формат");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsLettersInCvc() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.lettersInCvcCard()).submit();
+        paymentPage.shouldShowValidationMessage("CVC/CVV", "Неверный формат");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsShortCvc() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.shortCvcCard()).submit();
+        paymentPage.shouldShowValidationMessage("CVC/CVV", "Неверный формат");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRequiresCardNumber() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.emptyNumberCard()).submit();
+        paymentPage.shouldShowValidationMessage("Номер карты", "Поле обязательно для заполнения");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRequiresMonth() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.emptyMonthCard()).submit();
+        paymentPage.shouldShowValidationMessage("Месяц", "Поле обязательно для заполнения");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRequiresYear() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.emptyYearCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Поле обязательно для заполнения");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRequiresHolder() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.emptyHolderCard()).submit();
+        paymentPage.shouldShowValidationMessage("Владелец", "Поле обязательно для заполнения");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRequiresCvc() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.emptyCvcCard()).submit();
+        paymentPage.shouldShowValidationMessage("CVC/CVV", "Поле обязательно для заполнения");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsAllZeroCardNumber() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.zeroNumberCard()).submit();
+        paymentPage.shouldShowResult("Ошибка");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "Отклоненная карта не должна создавать запись в credit_request_entity");
+    }
+
+    @Test
+    void creditRejectsMonthZero() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.zeroMonthCard()).submit();
+        paymentPage.shouldShowValidationMessage("Месяц", "Неверно указан срок действия карты");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditRejectsYearZero() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.zeroYearCard()).submit();
+        paymentPage.shouldShowValidationMessage("Год", "Истёк срок действия карты");
+        assertEquals(creditIdsBefore, DbHelper.creditIds(),
+                "При ошибке валидации запись в credit_request_entity не должна создаваться");
+    }
+
+    @Test
+    void creditAcceptsThreeZeroCvc() {
+        PaymentPage paymentPage = tourPage.choosePaymentMethod("Купить в кредит");
+        paymentPage.fillCard(DataHelper.zeroCvcCard()).submit();
+        paymentPage.shouldShowResult("Операция одобрена Банком.");
+        CreditRecord credit = DbHelper.waitForNewCredit(creditIdsBefore);
+        assertNotNull(credit, "Одобренная кредитная заявка не появилась в базе");
+        assertEquals("APPROVED", credit.getStatus());
+        assertFalse(DbHelper.hasCardDataColumns("credit_request_entity"));
     }
 }
+

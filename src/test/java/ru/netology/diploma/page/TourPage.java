@@ -10,7 +10,7 @@ import static com.codeborne.selenide.Selenide.$;
 
 public class TourPage {
     @Step("Открыть страницу покупки тура")
-    public void open() {
+    public TourPage() {
         Selenide.open(System.getProperty("sut.url", "http://localhost:8080"));
         $(byText("Путешествие дня")).shouldBe(visible);
     }

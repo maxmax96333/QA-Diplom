@@ -34,7 +34,9 @@ public class PaymentPage {
     }
 
     @Step("Проверить сообщение о некорректных данных формы")
-    public void shouldShowValidationMessage(String expectedMessage) {
-        $("body").shouldHave(text(expectedMessage));
+    public void shouldShowValidationMessage(String fieldLabel, String expectedMessage) {
+        $$(".input").findBy(text(fieldLabel)).$(".input__sub")
+                .shouldBe(visible)
+                .shouldHave(text(expectedMessage));
     }
 }

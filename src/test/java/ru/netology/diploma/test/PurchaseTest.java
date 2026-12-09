@@ -15,7 +15,6 @@ import ru.netology.diploma.db.PaymentRecord;
 import ru.netology.diploma.page.PaymentPage;
 import ru.netology.diploma.page.TourPage;
 
-import java.sql.SQLException;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -35,7 +34,6 @@ public class PurchaseTest {
     @BeforeEach
     void setUp() {
         tourPage = new TourPage();
-        tourPage.open();
     }
 
     @AfterEach
@@ -44,7 +42,7 @@ public class PurchaseTest {
     }
 
     @Test
-    void debitCardApprovedPaymentIsSavedToDatabase() throws SQLException, InterruptedException {
+    void debitCardApprovedPaymentIsSavedToDatabase() {
         CardData card = DataHelper.approvedCard();
         Set<String> knownIds = DbHelper.paymentIds();
 
@@ -60,7 +58,7 @@ public class PurchaseTest {
     }
 
     @Test
-    void debitCardDeclinedPaymentIsSavedToDatabase() throws SQLException, InterruptedException {
+    void debitCardDeclinedPaymentIsSavedToDatabase() {
         CardData card = DataHelper.declinedCard();
         Set<String> knownIds = DbHelper.paymentIds();
 
@@ -76,7 +74,7 @@ public class PurchaseTest {
     }
 
     @Test
-    void creditApprovedRequestIsSavedToDatabase() throws SQLException, InterruptedException {
+    void creditApprovedRequestIsSavedToDatabase() {
         CardData card = DataHelper.approvedCard();
         Set<String> knownIds = DbHelper.creditIds();
 
@@ -91,7 +89,7 @@ public class PurchaseTest {
     }
 
     @Test
-    void creditDeclinedRequestIsSavedToDatabase() throws SQLException, InterruptedException {
+    void creditDeclinedRequestIsSavedToDatabase() {
         CardData card = DataHelper.declinedCard();
         Set<String> knownIds = DbHelper.creditIds();
 
