@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - PaymentValidationTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>PaymentValidationTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/ru.netology.diploma.test.html">ru.netology.diploma.test</a> &gt; PaymentValidationTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">42</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">22</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">3m29.07s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox failures" id="successRate">
+<div class="percent">47%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Failed tests</a>
+</li>
+<li>
+<a href="#tab1">Tests</a>
+</li>
+<li>
+<a href="#tab2">Standard error</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Failed tests</h2>
+<div class="test">
+<a name="creditRejectsAllZeroCardNumber()"></a>
+<h3 class="failures">creditRejectsAllZeroCardNumber()</h3>
+<span class="code">
+<pre>Element not found {.notification_visible}
+Expected: text &quot;Ошибка&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921490422.10.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921490422.10.html
+Timeout: 15 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.notification_visible&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowResult(PaymentPage.java:36)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRejectsAllZeroCardNumber(PaymentValidationTest.java:389)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.notification_visible&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findElement {using=css selector, value=.notification_visible}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:353)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRejectsCyrillicHolder()"></a>
+<h3 class="failures">creditRejectsCyrillicHolder()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Владелец&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921590098.19.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921590098.19.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRejectsCyrillicHolder(PaymentValidationTest.java:299)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.E56BFB2254DCB05265453A3B4892CAA6.e.4755, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRejectsExpiredCard()"></a>
+<h3 class="failures">creditRejectsExpiredCard()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Год&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921409423.0.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921409423.0.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRejectsExpiredCard(PaymentValidationTest.java:272)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.4E95028F5DD25A9D267E5F6E49D91940.e.65, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at java.base@11.0.28/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base@11.0.28/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRejectsMonthZero()"></a>
+<h3 class="failures">creditRejectsMonthZero()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Месяц&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921550711.15.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921550711.15.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRejectsMonthZero(PaymentValidationTest.java:398)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.02E1B4835C64EAF43D45F218A16E95C6.e.3700, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRejectsNumericHolder()"></a>
+<h3 class="failures">creditRejectsNumericHolder()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Владелец&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921585472.18.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921585472.18.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRejectsNumericHolder(PaymentValidationTest.java:308)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.2735F321A9BEF1B6E2C1E7DA942150DE.e.4626, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRejectsShortHolder()"></a>
+<h3 class="failures">creditRejectsShortHolder()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Владелец&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921426315.3.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921426315.3.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRejectsShortHolder(PaymentValidationTest.java:317)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.4EB6891E49400723BB79D81939E733F4.e.1116, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRejectsUnknownCard()"></a>
+<h3 class="failures">creditRejectsUnknownCard()</h3>
+<span class="code">
+<pre>Element should have text &quot;Ошибка&quot; {.notification_visible}
+Element: '&lt;div class=&quot;notification notification_visible notification_status_ok notification_has-closer notification_stick-to_right notification_theme_alfa-on-white&quot;&gt;Успешно
+Операция одобрена Банком.&lt;/div&gt;'
+Actual value: text=&quot;Успешно
+Операция одобрена Банком.&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921472972.9.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921472972.9.html
+Timeout: 15 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowResult(PaymentPage.java:36)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRejectsUnknownCard(PaymentValidationTest.java:236)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRequiresCardNumber()"></a>
+<h3 class="failures">creditRequiresCardNumber()</h3>
+<span class="code">
+<pre>Element should have text &quot;Поле обязательно для заполнения&quot; {.input.findBy(text &quot;Номер карты&quot;)/.input__sub}
+Element: '&lt;span class=&quot;input__sub&quot;&gt;Неверный формат&lt;/span&gt;'
+Actual value: text=&quot;Неверный формат&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921600239.21.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921600239.21.html
+Timeout: 4 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:43)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRequiresCardNumber(PaymentValidationTest.java:344)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRequiresCvc()"></a>
+<h3 class="failures">creditRequiresCvc()</h3>
+<span class="code">
+<pre>Element should have text &quot;Поле обязательно для заполнения&quot; {.input.findBy(text &quot;CVC/CVV&quot;)/.input__sub}
+Element: '&lt;span class=&quot;input__sub&quot;&gt;Неверный формат&lt;/span&gt;'
+Actual value: text=&quot;Неверный формат&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921525875.12.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921525875.12.html
+Timeout: 4 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:43)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRequiresCvc(PaymentValidationTest.java:380)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRequiresMonth()"></a>
+<h3 class="failures">creditRequiresMonth()</h3>
+<span class="code">
+<pre>Element should have text &quot;Поле обязательно для заполнения&quot; {.input.findBy(text &quot;Месяц&quot;)/.input__sub}
+Element: '&lt;span class=&quot;input__sub&quot;&gt;Неверный формат&lt;/span&gt;'
+Actual value: text=&quot;Неверный формат&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921421587.2.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921421587.2.html
+Timeout: 4 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:43)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRequiresMonth(PaymentValidationTest.java:353)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="creditRequiresYear()"></a>
+<h3 class="failures">creditRequiresYear()</h3>
+<span class="code">
+<pre>Element should have text &quot;Поле обязательно для заполнения&quot; {.input.findBy(text &quot;Год&quot;)/.input__sub}
+Element: '&lt;span class=&quot;input__sub&quot;&gt;Неверный формат&lt;/span&gt;'
+Actual value: text=&quot;Неверный формат&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921594772.20.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921594772.20.html
+Timeout: 4 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:43)
+	at app//ru.netology.diploma.test.PaymentValidationTest.creditRequiresYear(PaymentValidationTest.java:362)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRejectsAllZeroCardNumber()"></a>
+<h3 class="failures">debitRejectsAllZeroCardNumber()</h3>
+<span class="code">
+<pre>Element should have text &quot;Ошибка&quot; {.notification_visible}
+Element: '&lt;div class=&quot;notification notification_visible notification_status_ok notification_has-closer notification_stick-to_right notification_theme_alfa-on-white&quot;&gt;Успешно
+Операция одобрена Банком.&lt;/div&gt;'
+Actual value: text=&quot;Успешно
+Операция одобрена Банком.&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921521259.11.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921521259.11.html
+Timeout: 15 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowResult(PaymentPage.java:36)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRejectsAllZeroCardNumber(PaymentValidationTest.java:197)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRejectsCyrillicHolder()"></a>
+<h3 class="failures">debitRejectsCyrillicHolder()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Владелец&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921546107.14.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921546107.14.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRejectsCyrillicHolder(PaymentValidationTest.java:107)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.BCB232A8AD33D7A6255F0E00F2F822EB.e.3589, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRejectsExpiredCard()"></a>
+<h3 class="failures">debitRejectsExpiredCard()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Год&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921451640.8.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921451640.8.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRejectsExpiredCard(PaymentValidationTest.java:80)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.9C7C64E21A65CFBF8C3264D34AAEF395.e.2405, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRejectsMonthZero()"></a>
+<h3 class="failures">debitRejectsMonthZero()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Месяц&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921447073.7.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921447073.7.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRejectsMonthZero(PaymentValidationTest.java:206)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.2AD612A24F367D4D50D79D054E7801DA.e.2268, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRejectsNumericHolder()"></a>
+<h3 class="failures">debitRejectsNumericHolder()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Владелец&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921441993.6.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921441993.6.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRejectsNumericHolder(PaymentValidationTest.java:116)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.5AAC76E113CCE44A34371C9696E75033.e.2028, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRejectsShortHolder()"></a>
+<h3 class="failures">debitRejectsShortHolder()</h3>
+<span class="code">
+<pre>Element not found {.input.findBy(text &quot;Владелец&quot;)/.input__sub}
+Expected: visible
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921530894.13.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921530894.13.html
+Timeout: 4 s.
+Caused by: NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+	at app//com.codeborne.selenide.impl.WebElementSource.createElementNotFoundError(WebElementSource.java:91)
+	at app//com.codeborne.selenide.impl.ElementFinder.createElementNotFoundError(ElementFinder.java:142)
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:143)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldBe(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:42)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRejectsShortHolder(PaymentValidationTest.java:125)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;.input__sub&quot;}
+  (Session info: chrome=158.0.8127.38)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.13.0', revision: 'ba948ece5b*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.28'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [621be076b1d172b31fb97999f08a427f, findChildElement {id=f.BC8C87601C4319FF6763DA8EB5D3AF1E.d.894A796A09BE08C8BBAA8F78CE2F2573.e.3330, using=css selector, value=.input__sub}]
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.38, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\User\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51947}, goog:processID: 23444, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51947/devtoo..., se:cdpVersion: 158.0.8127.38, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: accept, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 621be076b1d172b31fb97999f08a427f
+	at jdk.internal.reflect.GeneratedConstructorAccessor15.newInstance(Unknown Source)
+	at java.base@11.0.28/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base@11.0.28/java.lang.reflect.Constructor.newInstance(Constructor.java:490)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at app//org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at app//org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:196)
+	at app//org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:171)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
+	at app//org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at app//org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at app//org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
+	at app//org.openqa.selenium.remote.RemoteWebElement.findElement(RemoteWebElement.java:212)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:70)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:44)
+	at app//com.codeborne.selenide.impl.WebElementSelector.findElement(WebElementSelector.java:33)
+	at app//com.codeborne.selenide.impl.ElementFinder.getWebElement(ElementFinder.java:122)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:116)
+	... 12 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRejectsUnknownCard()"></a>
+<h3 class="failures">debitRejectsUnknownCard()</h3>
+<span class="code">
+<pre>Element should have text &quot;Ошибка&quot; {.notification_visible}
+Element: '&lt;div class=&quot;notification notification_visible notification_status_ok notification_has-closer notification_stick-to_right notification_theme_alfa-on-white&quot;&gt;Успешно
+Операция одобрена Банком.&lt;/div&gt;'
+Actual value: text=&quot;Успешно
+Операция одобрена Банком.&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921579919.17.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921579919.17.html
+Timeout: 15 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowResult(PaymentPage.java:36)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRejectsUnknownCard(PaymentValidationTest.java:44)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRequiresCardNumber()"></a>
+<h3 class="failures">debitRequiresCardNumber()</h3>
+<span class="code">
+<pre>Element should have text &quot;Поле обязательно для заполнения&quot; {.input.findBy(text &quot;Номер карты&quot;)/.input__sub}
+Element: '&lt;span class=&quot;input__sub&quot;&gt;Неверный формат&lt;/span&gt;'
+Actual value: text=&quot;Неверный формат&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921436947.5.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921436947.5.html
+Timeout: 4 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:43)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRequiresCardNumber(PaymentValidationTest.java:152)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRequiresCvc()"></a>
+<h3 class="failures">debitRequiresCvc()</h3>
+<span class="code">
+<pre>Element should have text &quot;Поле обязательно для заполнения&quot; {.input.findBy(text &quot;CVC/CVV&quot;)/.input__sub}
+Element: '&lt;span class=&quot;input__sub&quot;&gt;Неверный формат&lt;/span&gt;'
+Actual value: text=&quot;Неверный формат&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921431870.4.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921431870.4.html
+Timeout: 4 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:43)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRequiresCvc(PaymentValidationTest.java:188)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRequiresMonth()"></a>
+<h3 class="failures">debitRequiresMonth()</h3>
+<span class="code">
+<pre>Element should have text &quot;Поле обязательно для заполнения&quot; {.input.findBy(text &quot;Месяц&quot;)/.input__sub}
+Element: '&lt;span class=&quot;input__sub&quot;&gt;Неверный формат&lt;/span&gt;'
+Actual value: text=&quot;Неверный формат&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921417024.1.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921417024.1.html
+Timeout: 4 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:43)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRequiresMonth(PaymentValidationTest.java:161)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitRequiresYear()"></a>
+<h3 class="failures">debitRequiresYear()</h3>
+<span class="code">
+<pre>Element should have text &quot;Поле обязательно для заполнения&quot; {.input.findBy(text &quot;Год&quot;)/.input__sub}
+Element: '&lt;span class=&quot;input__sub&quot;&gt;Неверный формат&lt;/span&gt;'
+Actual value: text=&quot;Неверный формат&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921555407.16.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921555407.16.html
+Timeout: 4 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowValidationMessage(PaymentPage.java:43)
+	at app//ru.netology.diploma.test.PaymentValidationTest.debitRequiresYear(PaymentValidationTest.java:170)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+</div>
+<div id="tab1" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">creditAcceptsThreeZeroCvc()</td>
+<td class="success">10.267s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">creditRejectsAllZeroCardNumber()</td>
+<td class="failures">17.442s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">creditRejectsCyrillicHolder()</td>
+<td class="failures">4.598s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">creditRejectsExpiredCard()</td>
+<td class="failures">18.071s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">creditRejectsFarFutureExpiration()</td>
+<td class="success">0.473s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">creditRejectsLettersInCvc()</td>
+<td class="success">0.632s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">creditRejectsLettersInMonth()</td>
+<td class="success">0.488s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">creditRejectsLettersInYear()</td>
+<td class="success">0.518s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">creditRejectsMonthThirteen()</td>
+<td class="success">0.454s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">creditRejectsMonthZero()</td>
+<td class="failures">4.578s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">creditRejectsNumericHolder()</td>
+<td class="failures">4.662s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">creditRejectsShortCardNumber()</td>
+<td class="success">0.468s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">creditRejectsShortCvc()</td>
+<td class="success">0.514s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">creditRejectsShortHolder()</td>
+<td class="failures">4.730s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">creditRejectsUnknownCard()</td>
+<td class="failures">21.330s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">creditRejectsYearZero()</td>
+<td class="success">0.458s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">creditRequiresCardNumber()</td>
+<td class="failures">4.548s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">creditRequiresCvc()</td>
+<td class="failures">4.605s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">creditRequiresHolder()</td>
+<td class="success">0.497s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">creditRequiresMonth()</td>
+<td class="failures">4.552s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">creditRequiresYear()</td>
+<td class="failures">4.658s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">debitAcceptsThreeZeroCvc()</td>
+<td class="success">10.502s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">debitRejectsAllZeroCardNumber()</td>
+<td class="failures">20.567s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">debitRejectsCyrillicHolder()</td>
+<td class="failures">4.708s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">debitRejectsExpiredCard()</td>
+<td class="failures">4.530s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">debitRejectsFarFutureExpiration()</td>
+<td class="success">0.489s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">debitRejectsLettersInCvc()</td>
+<td class="success">0.548s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">debitRejectsLettersInMonth()</td>
+<td class="success">0.484s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">debitRejectsLettersInYear()</td>
+<td class="success">0.464s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">debitRejectsMonthThirteen()</td>
+<td class="success">0.507s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">debitRejectsMonthZero()</td>
+<td class="failures">4.580s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">debitRejectsNumericHolder()</td>
+<td class="failures">4.539s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">debitRejectsShortCardNumber()</td>
+<td class="success">0.435s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">debitRejectsShortCvc()</td>
+<td class="success">0.555s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">debitRejectsShortHolder()</td>
+<td class="failures">4.594s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">debitRejectsUnknownCard()</td>
+<td class="failures">23.548s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">debitRejectsYearZero()</td>
+<td class="success">0.462s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">debitRequiresCardNumber()</td>
+<td class="failures">4.585s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">debitRequiresCvc()</td>
+<td class="failures">4.570s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">debitRequiresHolder()</td>
+<td class="success">0.450s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">debitRequiresMonth()</td>
+<td class="failures">4.715s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">debitRequiresYear()</td>
+<td class="failures">4.691s</td>
+<td class="failures">failed</td>
+</tr>
+</table>
+</div>
+<div id="tab2" class="tab">
+<h2>Standard error</h2>
+<span class="code">
+<pre>[Test worker] INFO com.codeborne.selenide.impl.WebDriverThreadLocalContainer - No webdriver is bound to current thread: 1 - let's create a new webdriver
+[Test worker] INFO com.codeborne.selenide.impl.FileHelper - Creating folder: C:\Users\User\IdeaProjects\Diplom\build\downloads\1796921391607_12848_1
+[Test worker] INFO com.codeborne.selenide.webdriver.SelenideNettyClientFactory - Changed readTimeout from PT3M to PT1M30S
+[Test worker] INFO com.codeborne.selenide.webdriver.SelenideNettyClientFactory - Changed readTimeout from PT3M to PT1M30S
+дек. 10, 2026 7:50:04 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 158
+дек. 10, 2026 7:50:04 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 158.0.8127.38. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.13.0` where the version (&quot;v86&quot;) matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[Test worker] INFO com.codeborne.selenide.webdriver.WebDriverFactory - BrowserName=chrome Version=158.0.8127.38 Platform=windows
+[Test worker] INFO com.codeborne.selenide.webdriver.WebDriverFactory - Selenide v. 6.19.1
+[Test worker] INFO com.codeborne.selenide.webdriver.WebDriverFactory - Selenium WebDriver v. 4.13.0 build revision: ba948ece5b*
+[Test worker] INFO com.codeborne.selenide.drivercommands.CreateDriverCommand - Created webdriver in thread 1: ChromeDriver -&gt; ChromeDriver: chrome on windows (621be076b1d172b31fb97999f08a427f)
+[Test worker] INFO com.codeborne.selenide.drivercommands.DisposablesRegistry - Register WebDriverInstance[config=StaticConfig,webDriver=ChromeDriver: chrome on windows (621be076b1d172b31fb97999f08a427f),proxy=null,downloadsFolder=C:\Users\User\IdeaProjects\Diplom\build\downloads\1796921391607_12848_1] in 1 [size=1]
+[Test worker] INFO com.codeborne.selenide.drivercommands.DisposablesRegistry - Add shutdown hook in 1 [size=1]
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.8</a> at 10 дек. 2026 г., 19:54:23</p>
+</div>
+</div>
+</body>
+</html>

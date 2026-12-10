@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - PurchaseTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>PurchaseTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/ru.netology.diploma.test.html">ru.netology.diploma.test</a> &gt; PurchaseTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">4</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">2</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">1m1.72s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox failures" id="successRate">
+<div class="percent">50%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Failed tests</a>
+</li>
+<li>
+<a href="#tab1">Tests</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Failed tests</h2>
+<div class="test">
+<a name="creditDeclinedRequestIsSavedToDatabase()"></a>
+<h3 class="failures">creditDeclinedRequestIsSavedToDatabase()</h3>
+<span class="code">
+<pre>Element should have text &quot;Ошибка! Банк отказал в проведении операции.&quot; {.notification_visible}
+Element: '&lt;div class=&quot;notification notification_visible notification_status_ok notification_has-closer notification_stick-to_right notification_theme_alfa-on-white&quot;&gt;Успешно
+Операция одобрена Банком.&lt;/div&gt;'
+Actual value: text=&quot;Успешно
+Операция одобрена Банком.&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921662420.23.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921662420.23.html
+Timeout: 15 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowResult(PaymentPage.java:36)
+	at app//ru.netology.diploma.test.PurchaseTest.creditDeclinedRequestIsSavedToDatabase(PurchaseTest.java:91)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="debitCardDeclinedPaymentIsSavedToDatabase()"></a>
+<h3 class="failures">debitCardDeclinedPaymentIsSavedToDatabase()</h3>
+<span class="code">
+<pre>Element should have text &quot;Ошибка! Банк отказал в проведении операции.&quot; {.notification_visible}
+Element: '&lt;div class=&quot;notification notification_visible notification_status_ok notification_has-closer notification_stick-to_right notification_theme_alfa-on-white&quot;&gt;Успешно
+Операция одобрена Банком.&lt;/div&gt;'
+Actual value: text=&quot;Успешно
+Операция одобрена Банком.&quot;
+Screenshot: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921636877.22.png
+Page source: file:/C:/Users/User/IdeaProjects/Diplom/build/reports/tests/1796921636877.22.html
+Timeout: 15 s.
+	at app//com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:149)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:127)
+	at app//com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:104)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:30)
+	at app//com.codeborne.selenide.commands.Should.execute(Should.java:14)
+	at app//com.codeborne.selenide.commands.Commands.execute(Commands.java:165)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:132)
+	at app//com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:84)
+	at app//com.sun.proxy.$Proxy18.shouldHave(Unknown Source)
+	at app//ru.netology.diploma.page.PaymentPage.shouldShowResult(PaymentPage.java:36)
+	at app//ru.netology.diploma.test.PurchaseTest.debitCardDeclinedPaymentIsSavedToDatabase(PurchaseTest.java:60)
+	at java.base@11.0.28/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base@11.0.28/java.util.ArrayList.forEach(ArrayList.java:1541)
+</pre>
+</span>
+</div>
+</div>
+<div id="tab1" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">creditApprovedRequestIsSavedToDatabase()</td>
+<td class="success">3.329s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">creditDeclinedRequestIsSavedToDatabase()</td>
+<td class="failures">25.521s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">debitCardApprovedPaymentIsSavedToDatabase()</td>
+<td class="success">10.286s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">debitCardDeclinedPaymentIsSavedToDatabase()</td>
+<td class="failures">22.587s</td>
+<td class="failures">failed</td>
+</tr>
+</table>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.8</a> at 10 дек. 2026 г., 19:54:23</p>
+</div>
+</div>
+</body>
+</html>

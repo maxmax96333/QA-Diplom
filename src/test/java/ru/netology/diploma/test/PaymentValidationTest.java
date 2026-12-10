@@ -1,9 +1,7 @@
 package ru.netology.diploma.test;
 
-import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.selenide.AllureSelenide;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -37,11 +35,6 @@ public class PaymentValidationTest {
         tourPage = new TourPage();
         paymentIdsBefore = DbHelper.paymentIds();
         creditIdsBefore = DbHelper.creditIds();
-    }
-
-    @AfterEach
-    void closeBrowser() {
-        Selenide.closeWebDriver();
     }
 
     @Test

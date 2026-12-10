@@ -5,6 +5,8 @@
 ## Документация
 
 - [План автоматизации и тестовые сценарии](docs/Plan.md)
+- [Отчёт о тестировании](docs/Report.md)
+- [Итоги автоматизации](docs/Summary.md)
 
 ## Технологии
 
@@ -99,3 +101,5 @@ HTML-отчёт Gradle находится в `build\reports\tests\test\index.htm
        docker compose down
 
 Команда `docker compose down` останавливает контейнеры и сохраняет данные баз в Docker-томах.
+
+

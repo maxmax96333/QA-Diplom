@@ -4,6 +4,8 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import ru.netology.diploma.data.CardData;
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
@@ -30,7 +32,8 @@ public class PaymentPage {
 
     @Step("Проверить сообщение с результатом операции")
     public void shouldShowResult(String expectedMessage) {
-        notification.shouldBe(visible).shouldHave(text(expectedMessage));
+        notification.shouldBe(visible, Duration.ofSeconds(15))
+                .shouldHave(text(expectedMessage), Duration.ofSeconds(15));
     }
 
     @Step("Проверить сообщение о некорректных данных формы")
